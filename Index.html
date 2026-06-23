@@ -1,0 +1,551 @@
+# Operating-Manual
+Operating manual for Dean
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dean's Manual">
+<title>Dean Williams — Operating Manual</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --purple:#534AB7;--purple-light:#EEEDFE;--purple-dark:#3C3489;
+    --teal:#0F6E56;--teal-light:#E1F5EE;--teal-dark:#085041;
+    --amber:#854F0B;--amber-light:#FAEEDA;
+    --coral:#993C1D;--coral-light:#FAECE7;
+    --green:#3B6D11;--green-light:#EAF3DE;
+    --gray:#444441;--gray-light:#F1EFE8;
+    --text:#1a1a1a;--text-muted:#666;--text-hint:#999;
+    --bg:#f5f5f3;--card:#fff;--border:rgba(0,0,0,0.1);
+    --radius:12px;--radius-sm:8px;
+  }
+  html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;color:var(--text);font-size:15px;line-height:1.5;overflow-x:hidden}
+ 
+  /* HERO */
+  .hero{background:linear-gradient(145deg,#2C2C2A,#3C3489);padding:env(safe-area-inset-top,20px) 20px 20px;padding-top:max(env(safe-area-inset-top),20px)}
+  .hero-title{font-size:22px;font-weight:600;color:#fff;margin-bottom:3px}
+  .hero-sub{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:16px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .hero-stat{background:rgba(255,255,255,0.12);border-radius:10px;padding:10px 8px;text-align:center}
+  .hero-stat .val{font-size:18px;font-weight:600;color:#fff}
+  .hero-stat .lbl{font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px}
+ 
+  /* TABS */
+  .tab-bar{background:#fff;border-bottom:1px solid var(--border);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:0;z-index:100}
+  .tab-bar::-webkit-scrollbar{display:none}
+  .tab-btn{flex-shrink:0;padding:12px 16px;font-size:13px;font-weight:500;color:var(--text-muted);border:none;background:transparent;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
+  .tab-btn.active{color:var(--purple);border-bottom-color:var(--purple)}
+ 
+  /* CONTENT */
+  .content{padding:16px;padding-bottom:max(env(safe-area-inset-bottom),24px)}
+  .panel{display:none}.panel.active{display:block}
+ 
+  /* SUMMARY CHIPS */
+  .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+  .chip{background:#fff;border-radius:var(--radius-sm);padding:12px;border:1px solid var(--border)}
+  .chip .cval{font-size:20px;font-weight:600;color:var(--purple)}
+  .chip .clbl{font-size:11px;color:var(--text-muted);margin-top:2px}
+ 
+  /* SECTION TITLE */
+  .stitle{font-size:16px;font-weight:600;margin:20px 0 10px;color:var(--text)}
+  .stitle:first-child{margin-top:0}
+ 
+  /* MEAL TOGGLE */
+  .meal-toggle{display:flex;background:#f0eff7;border-radius:10px;padding:3px;margin-bottom:12px}
+  .meal-toggle button{flex:1;padding:7px;border:none;border-radius:8px;font-size:13px;font-weight:500;background:transparent;color:var(--text-muted);cursor:pointer;transition:all .15s}
+  .meal-toggle button.active{background:#fff;color:var(--purple);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+ 
+  /* MEAL CARD */
+  .meal-card{background:#fff;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:16px}
+  .meal-img{width:100%;height:160px;object-fit:cover;display:block}
+  .meal-body{padding:14px}
+  .meal-option-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);margin-bottom:10px}
+  .item-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:14px}
+  .item-row:last-of-type{border-bottom:none}
+  .item-name{color:var(--text)}
+  .item-meta{display:flex;gap:10px;align-items:center}
+  .gram{font-size:13px;color:var(--text-muted)}
+  .pro{font-size:12px;font-weight:600;color:var(--green);background:var(--green-light);padding:2px 7px;border-radius:20px}
+  .meal-total{background:var(--green-light);border-radius:var(--radius-sm);padding:8px 12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .meal-total span:last-child{font-weight:600;color:var(--green)}
+ 
+  /* DAY CARD */
+  .day-card{background:#fff;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:12px}
+  .day-header{padding:12px 14px;font-size:14px;font-weight:600}
+  .day-header.purple{background:var(--purple-light);color:var(--purple-dark)}
+  .day-header.teal{background:var(--teal-light);color:var(--teal-dark)}
+  .day-header.amber{background:var(--amber-light);color:var(--amber)}
+  .day-header.coral{background:var(--coral-light);color:var(--coral)}
+  .day-header.gray{background:var(--gray-light);color:var(--gray)}
+  .day-img{width:100%;height:150px;object-fit:cover;display:block}
+  .day-body{padding:12px 14px}
+  .ex-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:13px}
+  .ex-row:last-child{border-bottom:none}
+  .ex-tag{flex-shrink:0;background:var(--purple-light);color:var(--purple-dark);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:600}
+  .ex-tag.green{background:var(--green-light);color:var(--green)}
+ 
+  /* RULE CARD */
+  .rule-card{background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:14px;margin-bottom:10px}
+  .rule-title{font-size:14px;font-weight:600;margin-bottom:4px}
+  .rule-body{font-size:13px;color:var(--text-muted);line-height:1.6}
+ 
+  /* CHECKLIST */
+  .check-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:14px}
+  .check-item:last-child{border-bottom:none}
+  .check-dot{width:22px;height:22px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:700}
+ 
+  /* MOTTO */
+  .motto{background:var(--purple-light);border-left:3px solid var(--purple);border-radius:var(--radius);padding:14px;margin-top:16px}
+  .motto p{font-size:13px;color:var(--purple-dark);line-height:1.8;font-style:italic}
+ 
+  /* REVIEW */
+  .review-card{background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:14px;margin-bottom:10px}
+  .review-title{font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .review-title .dot{width:8px;height:8px;border-radius:50%;background:var(--purple)}
+  .review-items{font-size:13px;color:var(--text-muted);line-height:2}
+ 
+  /* TARGETS */
+  .targets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .target{background:#fff;border-radius:var(--radius-sm);border:1px solid var(--border);padding:10px;text-align:center}
+  .target .tv{font-size:18px;font-weight:600;color:var(--purple)}
+  .target .tl{font-size:10px;color:var(--text-muted);margin-top:2px}
+ 
+  /* HOME SCREEN HINT */
+  .install-hint{background:var(--purple-light);border-radius:var(--radius);padding:12px 14px;margin-bottom:16px;font-size:12px;color:var(--purple-dark);line-height:1.6;display:flex;align-items:flex-start;gap:8px}
+  .install-hint .icon{font-size:18px;flex-shrink:0}
+</style>
+</head>
+<body>
+ 
+<div class="hero">
+  <div class="hero-title">Dean Williams</div>
+  <div class="hero-sub">Operating Manual v1.0 · July 2026</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="val">100kg</div><div class="lbl">Current</div></div>
+    <div class="hero-stat"><div class="val">88–92</div><div class="lbl">90-day goal</div></div>
+    <div class="hero-stat"><div class="val">190g</div><div class="lbl">Protein / day</div></div>
+  </div>
+</div>
+ 
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('nutrition',this)">Nutrition</button>
+  <button class="tab-btn" onclick="showTab('training',this)">Training</button>
+  <button class="tab-btn" onclick="showTab('standards',this)">Standards</button>
+  <button class="tab-btn" onclick="showTab('review',this)">Review</button>
+</div>
+ 
+<div class="content">
+ 
+  <!-- ═══ NUTRITION ═══ -->
+  <div class="panel active" id="panel-nutrition">
+ 
+    <div class="install-hint">
+      <span class="icon">📲</span>
+      <span>Tap the Share button in Safari → <strong>"Add to Home Screen"</strong> to use this like an app on your iPhone.</span>
+    </div>
+ 
+    <div class="chips">
+      <div class="chip"><div class="cval">~1,900</div><div class="clbl">kcal / day</div></div>
+      <div class="chip"><div class="cval">190g</div><div class="clbl">Protein target</div></div>
+      <div class="chip"><div class="cval">3L</div><div class="clbl">Water daily</div></div>
+      <div class="chip"><div class="cval">5</div><div class="clbl">Meals / day</div></div>
+    </div>
+ 
+    <!-- BREAKFAST -->
+    <div class="stitle">Breakfast</div>
+    <div class="meal-toggle">
+      <button class="active" onclick="toggleMeal('breakfast','a',this)">Option A — Eggs &amp; Toast</button>
+      <button onclick="toggleMeal('breakfast','b',this)">Option B — Yoghurt &amp; Oats</button>
+    </div>
+    <div class="meal-card" id="breakfast-a">
+      <img class="meal-img" src="https://hips.hearstapps.com/hmg-prod/images/high-protein-scrambled-eggs-1655812748.jpg" alt="Eggs and wholegrain toast" onerror="this.style.display='none'">
+      <div class="meal-body">
+        <div class="meal-option-label">Option A</div>
+        <div class="item-row"><span class="item-name">4 eggs</span><span class="item-meta"><span class="gram">220g</span><span class="pro">28g</span></span></div>
+        <div class="item-row"><span class="item-name">Wholegrain toast</span><span class="item-meta"><span class="gram">80g</span><span class="pro">8g</span></span></div>
+        <div class="item-row"><span class="item-name">Banana</span><span class="item-meta"><span class="gram">120g</span><span class="pro">1g</span></span></div>
+        <div class="meal-total"><span>Breakfast A total</span><span>37g protein · ~480 kcal</span></div>
+      </div>
+    </div>
+    <div class="meal-card" id="breakfast-b" style="display:none">
+      <img class="meal-img" src="https://thebigmansworld.com/wp-content/uploads/2023/03/protein-oatmeal-recipe.jpg" alt="Greek yogurt oats and berries" onerror="this.style.display='none'">
+      <div class="meal-body">
+        <div class="meal-option-label">Option B</div>
+        <div class="item-row"><span class="item-name">Greek yoghurt</span><span class="item-meta"><span class="gram">300g</span><span class="pro">18g</span></span></div>
+        <div class="item-row"><span class="item-name">Oats</span><span class="item-meta"><span class="gram">60g</span><span class="pro">8g</span></span></div>
+        <div class="item-row"><span class="item-name">Whey protein</span><span class="item-meta"><span class="gram">30g</span><span class="pro">22g</span></span></div>
+        <div class="item-row"><span class="item-name">Berries</span><span class="item-meta"><span class="gram">80g</span><span class="pro">1g</span></span></div>
+        <div class="meal-total"><span>Breakfast B total</span><span>49g protein · ~470 kcal</span></div>
+      </div>
+    </div>
+ 
+    <!-- MID-MORNING -->
+    <div class="stitle">Mid-morning snack</div>
+    <div class="meal-toggle">
+      <button class="active" onclick="toggleMeal('morning','a',this)">Option A — Cottage Cheese</button>
+      <button onclick="toggleMeal('morning','b',this)">Option B — Whey + Almonds</button>
+    </div>
+    <div class="meal-card" id="morning-a">
+      <div class="meal-body" style="padding-top:16px">
+        <div class="meal-option-label">Option A</div>
+        <div class="item-row"><span class="item-name">Cottage cheese</span><span class="item-meta"><span class="gram">250g</span><span class="pro">28g</span></span></div>
+        <div class="item-row"><span class="item-name">Apple</span><span class="item-meta"><span class="gram">180g</span><span class="pro">0g</span></span></div>
+        <div class="meal-total"><span>Snack A total</span><span>28g protein · ~270 kcal</span></div>
+      </div>
+    </div>
+    <div class="meal-card" id="morning-b" style="display:none">
+      <div class="meal-body" style="padding-top:16px">
+        <div class="meal-option-label">Option B</div>
+        <div class="item-row"><span class="item-name">Whey protein shake</span><span class="item-meta"><span class="gram">40g</span><span class="pro">30g</span></span></div>
+        <div class="item-row"><span class="item-name">Almonds</span><span class="item-meta"><span class="gram">25g</span><span class="pro">6g</span></span></div>
+        <div class="meal-total"><span>Snack B total</span><span>36g protein · ~310 kcal</span></div>
+      </div>
+    </div>
+ 
+    <!-- LUNCH -->
+    <div class="stitle">Lunch</div>
+    <div class="meal-toggle">
+      <button class="active" onclick="toggleMeal('lunch','a',this)">Option A — Chicken &amp; Rice</button>
+      <button onclick="toggleMeal('lunch','b',this)">Option B — Beef &amp; Sweet Potato</button>
+    </div>
+    <div class="meal-card" id="lunch-a">
+      <img class="meal-img" src="https://www.eatingbirdfood.com/wp-content/uploads/2019/08/chicken-meal-prep-bowls-feature.jpg" alt="Chicken breast rice and vegetables" onerror="this.style.display='none'">
+      <div class="meal-body">
+        <div class="meal-option-label">Option A</div>
+        <div class="item-row"><span class="item-name">Chicken breast</span><span class="item-meta"><span class="gram">220g</span><span class="pro">46g</span></span></div>
+        <div class="item-row"><span class="item-name">Rice (cooked)</span><span class="item-meta"><span class="gram">180g</span><span class="pro">4g</span></span></div>
+        <div class="item-row"><span class="item-name">Vegetables</span><span class="item-meta"><span class="gram">200g</span><span class="pro">4g</span></span></div>
+        <div class="meal-total"><span>Lunch A total</span><span>54g protein · ~490 kcal</span></div>
+      </div>
+    </div>
+    <div class="meal-card" id="lunch-b" style="display:none">
+      <img class="meal-img" src="https://www.aldi.com.au/fileadmin/user_upload/specials/2024/W38-39_Picks_of_the_Week/Grass-Fed_Beef… alt="Lean beef mince and sweet potato" onerror="this.style.display='none'">
+      <div class="meal-body">
+        <div class="meal-option-label">Option B</div>
+        <div class="item-row"><span class="item-name">Lean beef mince</span><span class="item-meta"><span class="gram">220g</span><span class="pro">44g</span></span></div>
+        <div class="item-row"><span class="item-name">Sweet potato</span><span class="item-meta"><span class="gram">250g</span><span class="pro">4g</span></span></div>
+        <div class="item-row"><span class="item-name">Salad</span><span class="item-meta"><span class="gram">200g</span><span class="pro">2g</span></span></div>
+        <div class="meal-total"><span>Lunch B total</span><span>50g protein · ~530 kcal</span></div>
+      </div>
+    </div>
+ 
+    <!-- AFTERNOON SNACK -->
+    <div class="stitle">Afternoon snack</div>
+    <div class="meal-toggle">
+      <button class="active" onclick="toggleMeal('afternoon','a',this)">Option A — Tuna</button>
+      <button onclick="toggleMeal('afternoon','b',this)">Option B — Yoghurt</button>
+    </div>
+    <div class="meal-card" id="afternoon-a">
+      <div class="meal-body" style="padding-top:16px">
+        <div class="meal-option-label">Option A</div>
+        <div class="item-row"><span class="item-name">Tuna (tinned, drained)</span><span class="item-meta"><span class="gram">120g</span><span class="pro">28g</span></span></div>
+        <div class="item-row"><span class="item-name">Rice cakes</span><span class="item-meta"><span class="gram">36g</span><span class="pro">2g</span></span></div>
+        <div class="meal-total"><span>Snack A total</span><span>30g protein · ~200 kcal</span></div>
+      </div>
+    </div>
+    <div class="meal-card" id="afternoon-b" style="display:none">
+      <div class="meal-body" style="padding-top:16px">
+        <div class="meal-option-label">Option B</div>
+        <div class="item-row"><span class="item-name">Greek yoghurt</span><span class="item-meta"><span class="gram">250g</span><span class="pro">15g</span></span></div>
+        <div class="item-row"><span class="item-name">Peanut butter</span><span class="item-meta"><span class="gram">20g</span><span class="pro">5g</span></span></div>
+        <div class="meal-total"><span>Snack B total</span><span>20g protein · ~280 kcal</span></div>
+      </div>
+    </div>
+ 
+    <!-- DINNER -->
+    <div class="stitle">Dinner</div>
+    <div class="meal-toggle">
+      <button class="active" onclick="toggleMeal('dinner','a',this)">Option A — Hake</button>
+      <button onclick="toggleMeal('dinner','b',this)">Option B — Chicken</button>
+    </div>
+    <div class="meal-card" id="dinner-a">
+      <img class="meal-img" src="https://greedygourmet.com/wp-content/uploads/2023/05/pan-fried-hake-8.jpg" alt="Hake with potatoes and vegetables" onerror="this.style.display='none'">
+      <div class="meal-body">
+        <div class="meal-option-label">Option A</div>
+        <div class="item-row"><span class="item-name">Hake fillet</span><span class="item-meta"><span class="gram">250g</span><span class="pro">45g</span></span></div>
+        <div class="item-row"><span class="item-name">Potatoes</span><span class="item-meta"><span class="gram">250g</span><span class="pro">5g</span></span></div>
+        <div class="item-row"><span class="item-name">Vegetables</span><span class="item-meta"><span class="gram">250g</span><span class="pro">5g</span></span></div>
+        <div class="meal-total"><span>Dinner A total</span><span>55g protein · ~500 kcal</span></div>
+      </div>
+    </div>
+    <div class="meal-card" id="dinner-b" style="display:none">
+      <div class="meal-body" style="padding-top:16px">
+        <div class="meal-option-label">Option B</div>
+        <div class="item-row"><span class="item-name">Chicken breast</span><span class="item-meta"><span class="gram">250g</span><span class="pro">52g</span></span></div>
+        <div class="item-row"><span class="item-name">Couscous (cooked)</span><span class="item-meta"><span class="gram">150g</span><span class="pro">6g</span></span></div>
+        <div class="item-row"><span class="item-name">Vegetables</span><span class="item-meta"><span class="gram">250g</span><span class="pro">5g</span></span></div>
+        <div class="meal-total"><span>Dinner B total</span><span>63g protein · ~520 kcal</span></div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- ═══ TRAINING ═══ -->
+  <div class="panel" id="panel-training">
+ 
+    <div class="targets">
+      <div class="target"><div class="tv">5</div><div class="tl">Gym sessions</div></div>
+      <div class="target"><div class="tv">2</div><div class="tl">Conditioning</div></div>
+      <div class="target"><div class="tv">10–12k</div><div class="tl">Steps / day</div></div>
+    </div>
+ 
+    <!-- Monday -->
+    <div class="day-card">
+      <div class="day-header purple">Monday — Upper body strength</div>
+      <img class="day-img" src="https://cdn.muscleandstrength.com/sites/default/files/flat-dumbbell-bench-press.jpg" alt="Upper body dumbbell press" onerror="this.style.display='none'">
+      <div class="day-body">
+        <div class="ex-row"><span class="ex-tag">4×8</span>Bench press (barbell or dumbbell)</div>
+        <div class="ex-row"><span class="ex-tag">4×10</span>Dumbbell row (each side)</div>
+        <div class="ex-row"><span class="ex-tag">3×12</span>Overhead press</div>
+        <div class="ex-row"><span class="ex-tag">3×12</span>Lat pulldown</div>
+        <div class="ex-row"><span class="ex-tag">3×15</span>Cable face pull</div>
+        <div class="ex-row"><span class="ex-tag">3×15</span>Bicep curl superset tricep pushdown</div>
+      </div>
+    </div>
+ 
+    <!-- Tuesday -->
+    <div class="day-card">
+      <div class="day-header teal">Tuesday — Lower body strength</div>
+      <img class="day-img" src="https://images.ctfassets.net/8urtyqugdt11/3f6WVGGNe7SGWK0PAaBF3n/c0e72be8db94e97a01ef80bbc4b50a3f/s… alt="Squat lower body workout" onerror="this.style.display='none'">
+      <div class="day-body">
+        <div class="ex-row"><span class="ex-tag">4×6</span>Barbell back squat</div>
+        <div class="ex-row"><span class="ex-tag">4×8</span>Romanian deadlift</div>
+        <div class="ex-row"><span class="ex-tag">3×10</span>Leg press</div>
+        <div class="ex-row"><span class="ex-tag">3×12</span>Walking lunges</div>
+        <div class="ex-row"><span class="ex-tag">3×15</span>Leg curl (machine)</div>
+        <div class="ex-row"><span class="ex-tag">3×20</span>Calf raises</div>
+      </div>
+    </div>
+ 
+    <!-- Wednesday -->
+    <div class="day-card">
+      <div class="day-header amber">Wednesday — Conditioning</div>
+      <img class="day-img" src="https://www.asics.com/globalassets/2024-short-interval-running-1440x900.jpg" alt="Interval running conditioning" onerror="this.style.display='none'">
+      <div class="day-body">
+        <div class="ex-row"><span class="ex-tag green">5 min</span>Warm-up: brisk walk / easy jog</div>
+        <div class="ex-row"><span class="ex-tag">×8</span>30s sprint / 90s walk intervals</div>
+        <div class="ex-row"><span class="ex-tag green">10 min</span>Steady-state cardio (row or bike)</div>
+        <div class="ex-row"><span class="ex-tag">3×15</span>Bodyweight circuit: press-up, squat, plank</div>
+        <div class="ex-row"><span class="ex-tag green">5 min</span>Cool-down walk + stretch</div>
+      </div>
+    </div>
+ 
+    <!-- Thursday -->
+    <div class="day-card">
+      <div class="day-header purple">Thursday — Upper body strength</div>
+      <img class="day-img" src="https://cdn.muscleandstrength.com/sites/default/files/flat-dumbbell-bench-press.jpg" alt="Upper body strength workout" onerror="this.style.display='none'">
+      <div class="day-body">
+        <div class="ex-row"><span class="ex-tag">4×8</span>Weighted chin-up or cable pulldown</div>
+        <div class="ex-row"><span class="ex-tag">4×10</span>Incline dumbbell press</div>
+        <div class="ex-row"><span class="ex-tag">3×12</span>Seated cable row</div>
+        <div class="ex-row"><span class="ex-tag">3×12</span>Arnold press</div>
+        <div class="ex-row"><span class="ex-tag">3×15</span>Lateral raise</div>
+        <div class="ex-row"><span class="ex-tag">3×15</span>Hammer curl superset skull crusher</div>
+      </div>
+    </div>
+ 
+    <!-- Friday -->
+    <div class="day-card">
+      <div class="day-header teal">Friday — Lower body strength</div>
+      <img class="day-img" src="https://images.ctfassets.net/8urtyqugdt11/3f6WVGGNe7SGWK0PAaBF3n/c0e72be8db94e97a01ef80bbc4b50a3f/s… alt="Deadlift lower body strength" onerror="this.style.display='none'">
+      <div class="day-body">
+        <div class="ex-row"><span class="ex-tag">4×5</span>Conventional deadlift (heavy)</div>
+        <div class="ex-row"><span class="ex-tag">4×10</span>Front squat or hack squat</div>
+        <div class="ex-row"><span class="ex-tag">3×12</span>Bulgarian split squat</div>
+        <div class="ex-row"><span class="ex-tag">3×15</span>Leg extension (machine)</div>
+        <div class="ex-row"><span class="ex-tag">3×15</span>Nordic curl or leg curl</div>
+        <div class="ex-row"><span class="ex-tag">3×20</span>Seated calf raise</div>
+      </div>
+    </div>
+ 
+    <!-- Saturday -->
+    <div class="day-card">
+      <div class="day-header coral">Saturday — Football conditioning</div>
+      <img class="day-img" src="https://www.hitz.academy/wp-content/uploads/2022/11/image-3.png" alt="Football agility conditioning drills" onerror="this.style.display='none'">
+      <div class="day-body">
+        <div class="ex-row"><span class="ex-tag green">10 min</span>Dynamic warm-up: mobility + activation</div>
+        <div class="ex-row"><span class="ex-tag">×6</span>40m sprint repeats (1:3 work:rest)</div>
+        <div class="ex-row"><span class="ex-tag">×4</span>Agility ladder / cone drills</div>
+        <div class="ex-row"><span class="ex-tag green">15 min</span>Rondo or small-sided game</div>
+        <div class="ex-row"><span class="ex-tag">×3</span>20m shuttle runs</div>
+        <div class="ex-row"><span class="ex-tag green">10 min</span>Cool-down jog + static stretch</div>
+      </div>
+    </div>
+ 
+    <!-- Sunday -->
+    <div class="day-card">
+      <div class="day-header gray">Sunday — Active recovery</div>
+      <img class="day-img" src="https://images.ctfassets.net/hjcv6wdwxsdz/4y5kijMiaMTx5vDMHO4AJm/b2db89b9c8be3fb5fba6be3d30448d0b/f… alt="Foam rolling and stretching recovery" onerror="this.style.display='none'">
+      <div class="day-body">
+        <div class="ex-row"><span class="ex-tag green">20 min</span>Light walk (hit your 10k step target)</div>
+        <div class="ex-row"><span class="ex-tag green">10 min</span>Foam rolling — legs, back, hips</div>
+        <div class="ex-row"><span class="ex-tag green">10 min</span>Static stretching — full body</div>
+        <div class="ex-row"><span class="ex-tag green">✓</span>Sunday review (weight, photos, journal)</div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- ═══ STANDARDS ═══ -->
+  <div class="panel" id="panel-standards">
+ 
+    <div class="stitle">Sleep standard</div>
+    <div class="rule-card">
+      <div class="rule-title">The non-negotiable schedule</div>
+      <div class="rule-body">
+        21:30 — Phone down<br>
+        22:00 — Lights out<br>
+        06:00 — Wake up<br><br>
+        <strong>No negotiation.</strong>
+      </div>
+    </div>
+ 
+    <div class="stitle">Weekly non-negotiables</div>
+    <div class="rule-card">
+      <div class="check-item"><div class="check-dot">✓</div>3 litres water consumed before 20:00</div>
+      <div class="check-item"><div class="check-dot">✓</div>10,000–12,000 steps tracked daily</div>
+      <div class="check-item"><div class="check-dot">✓</div>Write tomorrow's Top 3 priorities every evening</div>
+      <div class="check-item"><div class="check-dot">✓</div>Study one match, one tactic, one Battswood performance</div>
+      <div class="check-item"><div class="check-dot">✓</div>No alcohol during transformation phase</div>
+      <div class="check-item"><div class="check-dot">✓</div>No training skipped because of mood</div>
+      <div class="check-item"><div class="check-dot">✓</div>Be present with family — phone down</div>
+    </div>
+ 
+    <div class="stitle">The rules</div>
+    <div class="rule-card">
+      <div class="rule-title">No alcohol</div>
+      <div class="rule-body">Zero during transformation phases. This is your standard, not a goal.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">No skipping training</div>
+      <div class="rule-body">Mood is not a reason. Discipline is doing it when you don't feel like it.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">No emotional eating</div>
+      <div class="rule-body">Food is fuel. When stress hits, take a walk — not a snack.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">No waiting for motivation</div>
+      <div class="rule-body">Systems over feelings. Show up and the motivation follows.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">No comparing yourself to others</div>
+      <div class="rule-body">Your only competition is who you were yesterday.</div>
+    </div>
+ 
+    <div class="stitle">Identity</div>
+    <div class="rule-card">
+      <div class="rule-body" style="line-height:2">
+        ✅ A leader<br>
+        ✅ A coach<br>
+        ✅ A professional<br>
+        ✅ A disciplined athlete<br>
+        ❌ A victim of circumstance<br>
+        ❌ Someone who quits when motivation fades<br>
+        ❌ Someone who negotiates with his standards
+      </div>
+    </div>
+ 
+    <div class="motto">
+      <p>
+        "When things get hard — discipline is remembering what I want most instead of choosing what I want now."<br><br>
+        "The future version of me is built by what I do today."<br><br>
+        "I am not chasing a body. I am building a life."
+      </p>
+    </div>
+ 
+  </div>
+ 
+  <!-- ═══ REVIEW ═══ -->
+  <div class="panel" id="panel-review">
+ 
+    <div class="stitle">Sunday morning check-in</div>
+    <div class="review-card">
+      <div class="review-title"><div class="dot"></div>Record</div>
+      <div class="review-items">
+        ☐ &nbsp;Weight (kg)<br>
+        ☐ &nbsp;Waist measurement (cm)<br>
+        ☐ &nbsp;Progress photos — front + side<br>
+        ☐ &nbsp;Energy level /10<br>
+        ☐ &nbsp;Sleep quality /10<br>
+        ☐ &nbsp;Training sessions completed this week
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-title"><div class="dot"></div>Reflect</div>
+      <div class="review-items">
+        ☐ &nbsp;What worked this week?<br>
+        ☐ &nbsp;What didn't work?<br>
+        ☐ &nbsp;What changes next week?<br>
+        ☐ &nbsp;Was I present with family?<br>
+        ☐ &nbsp;What's my one focus next week?
+      </div>
+    </div>
+ 
+    <div class="stitle">Friday work debrief</div>
+    <div class="review-card">
+      <div class="review-title"><div class="dot" style="background:var(--green)"></div>Wins</div>
+      <div class="review-items">What went well? Where did I show up as a leader?</div>
+    </div>
+    <div class="review-card">
+      <div class="review-title"><div class="dot" style="background:#E24B4A"></div>Losses</div>
+      <div class="review-items">Where did I fall short? What cost me time or energy?</div>
+    </div>
+    <div class="review-card">
+      <div class="review-title"><div class="dot" style="background:var(--amber)"></div>Lessons</div>
+      <div class="review-items">What did I learn? What would I do differently?</div>
+    </div>
+    <div class="review-card">
+      <div class="review-title"><div class="dot" style="background:var(--purple)"></div>Next week's focus</div>
+      <div class="review-items">One clear priority. Write it down. Build the week around it.</div>
+    </div>
+ 
+    <div class="stitle">Coaching weekly output</div>
+    <div class="review-card">
+      <div class="review-title"><div class="dot"></div>Study</div>
+      <div class="review-items">One match &nbsp;·&nbsp; One tactical concept &nbsp;·&nbsp; One Battswood performance</div>
+    </div>
+    <div class="review-card">
+      <div class="review-title"><div class="dot"></div>Write</div>
+      <div class="review-items">
+        ☐ &nbsp;Three observations<br>
+        ☐ &nbsp;Three improvements<br>
+        ☐ &nbsp;One key action for the week ahead
+      </div>
+    </div>
+ 
+    <div class="motto">
+      <p>"I am a leader. A coach. A professional. A disciplined athlete.<br><br>
+      Every decision I make should move me closer to becoming the strongest, healthiest, most capable version of myself."</p>
+    </div>
+ 
+  </div>
+ 
+</div><!-- end content -->
+ 
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+ 
+function toggleMeal(meal, option, btn) {
+  var siblings = btn.parentElement.querySelectorAll('button');
+  siblings.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+ 
+  var options = ['a','b'];
+  options.forEach(function(o) {
+    var el = document.getElementById(meal + '-' + o);
+    if (el) el.style.display = (o === option) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
